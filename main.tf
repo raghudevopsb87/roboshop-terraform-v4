@@ -19,7 +19,7 @@ resource "aws_instance" "instances" {
     inline = [
       "sudo dnf install python3.13-pip -y",
       "sudo pip3.11 install ansible",
-      "ansible-pull -i localhost, -U https://github.com/raghudevopsb87/roboshop-ansible-templates.git main.yml -e component=${each.key}"
+      "ansible-pull -i localhost, -U https://github.com/raghudevopsb87/roboshop-ansible-templates.git main.yml -e component=${each.key} -e env=dev"
     ]
 
   }
